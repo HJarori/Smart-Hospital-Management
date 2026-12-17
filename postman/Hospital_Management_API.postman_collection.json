@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Smart Hospital Appointment & Emergency Management System",
+    "_postman_id": "a1b2c3d4-1111-2222-3333-444455556666",
+    "description": "Postman collection for testing all Hospital Management REST APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Register Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul Verma\",\n  \"age\": 32,\n  \"gender\": \"Male\",\n  \"phone\": \"9876543210\",\n  \"email\": \"rahul@example.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/patients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "patients"]
+        }
+      }
+    },
+    {
+      "name": "2. Register Doctor",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Dr. Priya Sharma\",\n  \"email\": \"priya.sharma@hospital.com\",\n  \"phone\": \"9988776655\",\n  \"available\": true,\n  \"specializationName\": \"Cardiology\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/doctors",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "doctors"]
+        }
+      }
+    },
+    {
+      "name": "3. Get Available Doctors",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/doctors?available=true",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "doctors"],
+          "query": [
+            { "key": "available", "value": "true" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Book Appointment (Normal)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-20\",\n  \"appointmentTime\": \"10:00:00\",\n  \"emergency\": false,\n  \"symptoms\": \"Routine checkup\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/appointments",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "appointments"]
+        }
+      }
+    },
+    {
+      "name": "5. Book Appointment (Emergency)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-20\",\n  \"appointmentTime\": \"10:30:00\",\n  \"emergency\": true,\n  \"symptoms\": \"Severe chest pain\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/appointments",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "appointments"]
+        }
+      }
+    },
+    {
+      "name": "6. Get Appointment By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/appointments/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "appointments", "1"]
+        }
+      }
+    },
+    {
+      "name": "7. Update Appointment Status",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/appointments/1/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "appointments", "1", "status"]
+        }
+      }
+    },
+    {
+      "name": "8. Get Priority Patient Queue",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/appointments/queue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "appointments", "queue"]
+        }
+      }
+    }
+  ]
+}
