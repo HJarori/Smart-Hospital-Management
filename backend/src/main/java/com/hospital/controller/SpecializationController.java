@@ -1,6 +1,8 @@
 package com.hospital.controller;
 
 import com.hospital.dto.SpecializationDto;
+import com.hospital.entity.Role;
+import com.hospital.security.RequireRole;
 import com.hospital.services.SpecializationService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,7 @@ public class SpecializationController {
     private SpecializationService specializationService;
 
     @PostMapping
+    @RequireRole({Role.ADMIN})
     public ResponseEntity<SpecializationDto> createSpecialization(@Valid @RequestBody SpecializationDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(specializationService.createSpecialization(dto));
     }

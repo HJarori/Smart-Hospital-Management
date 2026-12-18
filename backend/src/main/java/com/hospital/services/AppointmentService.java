@@ -14,11 +14,15 @@ import com.hospital.repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class AppointmentService {
+
+    private static final DateTimeFormatter SLOT_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
     @Autowired
     private AppointmentRepository appointmentRepository;
@@ -30,6 +34,14 @@ public class AppointmentService {
     private DoctorRepository doctorRepository;
 
     public AppointmentResponseDto bookAppointment(AppointmentRequestDto dto) {
+        if (dto.getPatientId() == null) {
+            throw new BadRequestException("Patient ID is required");
+        }
+
+        if (dto.getAppointmentDate().isBefore(LocalDate.now())) {
+            throw new BadRequestException("Appointment date cannot be before today's date");
+        }
+
         Patient patient = patientRepository.findById(dto.getPatientId())
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found with id: " + dto.getPatientId()));
 
@@ -38,6 +50,13 @@ public class AppointmentService {
 
         if (!doctor.isAvailable()) {
             throw new BadRequestException("Dr. " + doctor.getName() + " is currently not available");
+        }
+
+        String requestedSlot = dto.getAppointmentTime().format(SLOT_FORMAT);
+        List<String> doctorSlots = doctor.getAvailableSlotList();
+        if (!doctorSlots.contains(requestedSlot)) {
+            throw new BadRequestException("Selected time slot (" + requestedSlot
+                    + ") is not in Dr. " + doctor.getName() + "'s available time slots");
         }
 
         // Prevent duplicate appointment slots for the same doctor, date, and time
@@ -83,19 +102,31 @@ public class AppointmentService {
         return toDto(saved);
     }
 
+    public AppointmentResponseDto updateCompletion(Long id, boolean completed) {
+        return updateStatus(id, completed ? AppointmentStatus.COMPLETED : AppointmentStatus.WAITING);
+    }
+
     public List<AppointmentResponseDto> getPriorityQueue(Long doctorId) {
-        List<Appointment> queue = appointmentRepository.findPriorityQueue(doctorId);
-        List<AppointmentResponseDto> result = new ArrayList<>();
-        for (Appointment appointment : queue) {
-            result.add(toDto(appointment));
-        }
-        return result;
+        return toDtoList(appointmentRepository.findPriorityQueue(doctorId));
     }
 
     public List<AppointmentResponseDto> getAllAppointments() {
-        List<Appointment> list = appointmentRepository.findAll();
+        return toDtoList(appointmentRepository.findAllByOrderByAppointmentDateDescAppointmentTimeDescTokenNumberDesc());
+    }
+
+    public List<AppointmentResponseDto> getAppointmentsForPatient(Long patientId) {
+        return toDtoList(appointmentRepository
+                .findByPatientIdOrderByAppointmentDateDescAppointmentTimeDescTokenNumberDesc(patientId));
+    }
+
+    public List<AppointmentResponseDto> getAppointmentsForDoctor(Long doctorId) {
+        return toDtoList(appointmentRepository
+                .findByDoctorIdOrderByEmergencyDescAppointmentDateAscAppointmentTimeAscTokenNumberAsc(doctorId));
+    }
+
+    private List<AppointmentResponseDto> toDtoList(List<Appointment> appointments) {
         List<AppointmentResponseDto> result = new ArrayList<>();
-        for (Appointment appointment : list) {
+        for (Appointment appointment : appointments) {
             result.add(toDto(appointment));
         }
         return result;

@@ -4,6 +4,14 @@
 CREATE DATABASE IF NOT EXISTS hospital_db;
 USE hospital_db;
 
+CREATE TABLE IF NOT EXISTS admins (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS specializations (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
@@ -16,6 +24,8 @@ CREATE TABLE IF NOT EXISTS doctors (
     email VARCHAR(100) NOT NULL UNIQUE,
     phone VARCHAR(15) NOT NULL,
     available BOOLEAN NOT NULL DEFAULT TRUE,
+    password_hash VARCHAR(255),
+    available_slots VARCHAR(500),
     specialization_id BIGINT NOT NULL,
     CONSTRAINT fk_doctor_specialization FOREIGN KEY (specialization_id) REFERENCES specializations(id)
 );
@@ -26,7 +36,8 @@ CREATE TABLE IF NOT EXISTS patients (
     age INT NOT NULL,
     gender VARCHAR(20) NOT NULL,
     phone VARCHAR(15) NOT NULL,
-    email VARCHAR(100)
+    email VARCHAR(100) UNIQUE,
+    password_hash VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS appointments (

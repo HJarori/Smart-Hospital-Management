@@ -21,6 +21,11 @@ body {
   padding: 20px 24px;
   border-radius: 10px;
   margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .header h1 {
@@ -32,6 +37,36 @@ body {
   margin: 0;
   opacity: 0.9;
   font-size: 0.95rem;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.user-pill {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-logout {
+  padding: 8px 14px;
+  background: white;
+  color: #0f4c81;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background: #e2e8f0;
 }
 
 .tabs {
@@ -85,6 +120,11 @@ body {
   }
 }
 
+.auth-card {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
 .card {
   background: white;
   padding: 20px;
@@ -103,6 +143,7 @@ body {
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .form {
@@ -121,7 +162,8 @@ body {
 
 .form input,
 .form select,
-.section-header select {
+.section-header select,
+.inline-select {
   padding: 8px 10px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
@@ -157,6 +199,54 @@ body {
   background: #0c3d68;
 }
 
+.btn-secondary {
+  padding: 8px 12px;
+  background: #e2e8f0;
+  color: #1f2937;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-complete {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.btn-complete:hover {
+  background: #bbf7d0;
+}
+
+.btn-reopen {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.btn-reopen:hover {
+  background: #fde68a;
+}
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -167,11 +257,21 @@ th, td {
   text-align: left;
   padding: 10px 8px;
   border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
 }
 
 .subtext {
   font-size: 0.8rem;
   color: #64748b;
+}
+
+.info-note {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  border: 1px solid #bfdbfe;
 }
 
 .emergency-row {
@@ -202,6 +302,16 @@ th, td {
   color: #1e40af;
 }
 
+.badge.status-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
 .badge.available {
   background: #dcfce7;
   color: #166534;
@@ -212,6 +322,68 @@ th, td {
   background: #fee2e2;
   color: #991b1b;
   cursor: pointer;
+}
+
+.badge.readonly {
+  cursor: default;
+}
+
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.slot-btn {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1f2937;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slot-btn.selected {
+  background: #0f4c81;
+  color: white;
+  border-color: #0f4c81;
+}
+
+.slot-btn.booked {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fecaca;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.slot-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 2px 4px 2px 0;
+}
+
+.custom-slot-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.profile-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
 }
 
 .empty {

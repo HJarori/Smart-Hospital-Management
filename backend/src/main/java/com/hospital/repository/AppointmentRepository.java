@@ -30,4 +30,16 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
            "AND (:doctorId IS NULL OR a.doctor.id = :doctorId) " +
            "ORDER BY a.emergency DESC, a.appointmentDate ASC, a.appointmentTime ASC, a.tokenNumber ASC")
     List<Appointment> findPriorityQueue(@Param("doctorId") Long doctorId);
+
+    List<Appointment> findByPatientIdOrderByAppointmentDateDescAppointmentTimeDescTokenNumberDesc(Long patientId);
+
+    List<Appointment> findByDoctorIdOrderByEmergencyDescAppointmentDateAscAppointmentTimeAscTokenNumberAsc(Long doctorId);
+
+    List<Appointment> findByDoctorIdAndAppointmentDateAndStatusNot(
+            Long doctorId,
+            LocalDate appointmentDate,
+            AppointmentStatus status
+    );
+
+    List<Appointment> findAllByOrderByAppointmentDateDescAppointmentTimeDescTokenNumberDesc();
 }

@@ -1,5 +1,7 @@
 package com.hospital.dto;
 
+import java.util.List;
+
 public class DoctorResponseDto {
 
     private Long id;
@@ -10,6 +12,7 @@ public class DoctorResponseDto {
     private Long specializationId;
     private String specializationName;
     private long waitingCount;
+    private List<String> availableSlots;
 
     public Long getId() {
         return id;
@@ -73,5 +76,13 @@ public class DoctorResponseDto {
 
     public void setWaitingCount(long waitingCount) {
         this.waitingCount = waitingCount;
+    }
+
+    public List<String> getAvailableSlots() {
+        return availableSlots;
+    }
+
+    public void setAvailableSlots(List<String> availableSlots) {
+        this.availableSlots = availableSlots;
     }
 }

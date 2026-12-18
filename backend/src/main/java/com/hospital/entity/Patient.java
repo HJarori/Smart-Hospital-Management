@@ -22,8 +22,11 @@ public class Patient {
     @Column(nullable = false, length = 15)
     private String phone;
 
-    @Column(length = 100)
+    @Column(unique = true, length = 100)
     private String email;
+
+    @Column(name = "password_hash", length = 255)
+    private String passwordHash;
 
     public Patient() {
     }
@@ -74,5 +77,13 @@ public class Patient {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 }

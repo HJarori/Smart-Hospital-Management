@@ -6,7 +6,6 @@ import java.time.LocalTime;
 
 public class AppointmentRequestDto {
 
-    @NotNull(message = "Patient ID is required")
     private Long patientId;
 
     @NotNull(message = "Doctor ID is required")
